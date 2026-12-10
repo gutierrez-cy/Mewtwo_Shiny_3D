@@ -1,24 +1,24 @@
 # Cubo 3D
 
-Demo interactiva con **Three.js** y **GSAP**: seis cubos 3D que siguen el movimiento del ratón.
+Interactive demo built with **Three.js** and **GSAP**: six 3D cubes that follow the mouse.
 
-## Cómo funciona
+## How it works
 
-- `index.html` carga Three.js (vía import map) y GSAP (con ScrollTrigger y ScrollSmoother) desde CDN.
-- `script.js` crea la escena, la cámara y las luces, y añade 6 cubos con material estándar y colores distintos.
-- Cada cubo tiene una posición base y un factor de suavizado propio (`config`), por lo que reaccionan al ratón con distinto retraso.
-- En cada frame, la posición y la rotación de cada cubo se interpolan hacia valores calculados a partir de la posición del ratón.
+- `index.html` loads Three.js (via an import map) and GSAP (with ScrollTrigger and ScrollSmoother) from a CDN.
+- `script.js` sets up the scene, camera and lights, and adds 6 cubes with a standard material and different colors.
+- Each cube has its own base position and easing factor (`config`), so they react to the mouse with different delays.
+- On every frame, each cube's position and rotation are interpolated toward values computed from the mouse position.
 
-## Uso
+## Usage
 
-Requiere conexión a internet (librerías por CDN). Los módulos ES necesitan un servidor local:
+An internet connection is required (libraries are loaded from a CDN). ES modules need a local server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Abre <http://localhost:8000>.
+Then open <http://localhost:8000>.
 
-## Personalización
+## Customization
 
-Edita `colores` y `config` en `script.js` para cambiar los colores, las posiciones (`x`, `y`) y la velocidad de seguimiento (`ease`) de cada cubo.
+Edit `colores` and `config` in `script.js` to change each cube's color, position (`x`, `y`) and follow speed (`ease`).
