@@ -1,13 +1,21 @@
-# Cubo 3D
+# Shiny Mewtwo 3D
 
-Interactive demo built with **Three.js** and **GSAP**: six 3D cubes that follow the mouse.
+Interactive 3D viewer built with **Three.js** and **GSAP** that loads a rigged and animated Shiny Mewtwo model (`objeto 3d/shiny_mewtwo_official.glb`).
+
+## Features
+
+- **Model loading:** the GLB is loaded with `GLTFLoader`, then automatically centered and scaled to fit the scene.
+- **Animation buttons:**
+  - **Attack** plays the `attack01` animation.
+  - **Sleep / Wake up** plays `sleep01_start`, loops `sleep01_loop`, and plays `sleep01_end` when waking up.
+  - **Roar** plays the `roar01` animation.
+  - After each action the model smoothly returns to its idle loop (`defaultwait01_loop`). While sleeping, Attack and Roar are disabled.
+- **Mouse interaction:** Mewtwo turns smoothly toward the cursor (GSAP `quickTo`), and clicking on it triggers the attack animation.
 
 ## How it works
 
-- `index.html` loads Three.js (via an import map) and GSAP (with ScrollTrigger and ScrollSmoother) from a CDN.
-- `script.js` sets up the scene, camera and lights, and adds 6 cubes with a standard material and different colors.
-- Each cube has its own base position and easing factor (`config`), so they react to the mouse with different delays.
-- On every frame, each cube's position and rotation are interpolated toward values computed from the mouse position.
+- `index.html` loads Three.js (via an import map) and GSAP from a CDN, and defines the three control buttons.
+- `script.js` sets up the scene, camera, lights and renderer, uses an `AnimationMixer` to cross-fade between the clips embedded in the GLB, and handles raycasting for mouse hover/click.
 
 ## Usage
 
@@ -19,6 +27,6 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Customization
+## Credits
 
-Edit `colores` and `config` in `script.js` to change each cube's color, position (`x`, `y`) and follow speed (`ease`).
+Model: "Shiny Mewtwo (Official)" by [Mariokart07](https://sketchfab.com/Mariokart07), licensed under [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/). Source: <https://sketchfab.com/3d-models/shiny-mewtwo-official-da631420b8b7460c8e77ecc349876eeb>
