@@ -2,6 +2,8 @@
 
 Interactive 3D viewer built with **Three.js** and **GSAP** that loads a rigged and animated Shiny Mewtwo model (`objeto 3d/shiny_mewtwo_official.glb`).
 
+**Live demo:** <https://mewtwoshiny3d.vercel.app/>
+
 ## Features
 
 - **Model loading:** the GLB is loaded with `GLTFLoader`, then automatically centered and scaled to fit the scene.
